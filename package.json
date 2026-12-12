@@ -1,0 +1,53 @@
+{
+  "name": "types",
+  "version": "1.0.0",
+  "description": "Types for Bagan SSG",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "types": "dist/index.d.cts",
+  "module": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "susee build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baganjs/types.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/baganjs/types/issues"
+  },
+  "homepage": "https://github.com/baganjs/types#readme",
+  "devDependencies": {
+    "peisar": "^2.2.1",
+    "peisar-liquid": "^1.2.0",
+    "susee": "^3.0.0",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "peisar": "^2.2.1",
+    "peisar-liquid": "^1.2.0"
+  },
+  "files": [
+    "dist/**/*",
+    "package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}
