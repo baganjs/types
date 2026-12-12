@@ -1,5 +1,5 @@
 {
-  "name": "types",
+  "name": "@bagandev/types",
   "version": "1.0.0",
   "description": "Types for Bagan SSG",
   "type": "module",
