@@ -1,5 +1,55 @@
 import { type PeisarLiquidPlugin } from "peisar-liquid";
 import { peisar } from "peisar";
+type AssetsObject = {
+  type: "assets";
+  url: string;
+  devSlug: string;
+  content: Uint8Array<ArrayBufferLike>;
+  inputFilePath: string;
+  outputFilePath: string;
+  mimeType: string;
+};
+type ScriptObject = {
+  type: "script";
+  url: string;
+  devSlug: string;
+  inputFilePath: string;
+  outputFilePath: string;
+  content: string;
+  mimeType: string;
+};
+type SassCss = {
+  type: "sass-css";
+  url: string;
+  devSlug: string;
+  inputFilePath: string;
+  outputFilePath: string;
+  content: string;
+  mimeType: string;
+};
+type SassCssMap = {
+  type: "sass-css-map";
+  outputFilePath: string;
+  raw: string;
+};
+type SourceObject = {
+  type: "source";
+  layout: string;
+  url: string;
+  devSlug: string;
+  inputFilePath: string;
+  outputFilePath: string;
+  content: string;
+  isLiquid: boolean;
+  mimeType: string;
+};
+type TreeNode =
+  | SassCss
+  | SassCssMap
+  | AssetsObject
+  | SourceObject
+  | ScriptObject;
+type Tree = TreeNode[];
 type LocalTheme = {
   type: "local";
   layoutsDir?: string | undefined;
@@ -37,26 +87,47 @@ type ResolvedConfig = {
   author: string;
   baseUrl: string;
 } & Record<string, any>;
-type MarkdownPlugin = {
-  type: "markdown";
-  fn: (site: ResolvedConfig) => peisar.PeisarPlugin;
+type LocalPlugin = {
+  type: "local";
+  async: boolean;
+  markdown?: (
+    site: ResolvedConfig,
+  ) => peisar.PeisarPlugin[] | Promise<peisar.PeisarPlugin[]>;
+  liquid?: (
+    site: ResolvedConfig,
+  ) => PeisarLiquidPlugin | Promise<PeisarLiquidPlugin>;
+  hook?: (site: ResolvedConfig, tree: Tree) => Tree | Promise<Tree>;
 };
-type LiquidPlugin = {
-  type: "liquid";
-  fn: (site: ResolvedConfig) => PeisarLiquidPlugin;
+type NpmPlugin = {
+  type: "npm";
+  name?: string;
+  version?: string;
+  async: boolean;
+  markdown?: (
+    site: ResolvedConfig,
+  ) => peisar.PeisarPlugin[] | Promise<peisar.PeisarPlugin[]>;
+  liquid?: (
+    site: ResolvedConfig,
+  ) => PeisarLiquidPlugin | Promise<PeisarLiquidPlugin>;
+  hook?: (site: ResolvedConfig, tree: Tree) => Tree | Promise<Tree>;
+  assetsFiles?: string[];
 };
-type SitePluginFactory = (...args: any[]) => MarkdownPlugin | LiquidPlugin;
-type SitePlugin = MarkdownPlugin | LiquidPlugin | SitePluginFactory;
-type Site = Config & {
-  sourceDir?: string | undefined;
-  assetsDir?: string | undefined;
-  dataDir?: string | undefined;
-  outDir?: string | undefined;
-  cacheDir?: string | undefined;
-  plugins?: SitePlugin[] | undefined;
-  theme?: ThemeConfig | undefined;
-  devServer?: DevServer | undefined;
-  pagefindSearch?: boolean | undefined;
-} & Record<string, any>;
-export const PackageName = "Bagan SSG";
-export type { Site, SitePlugin, ThemeConfig };
+type SitePlugin = LocalPlugin | NpmPlugin;
+type SitePluginFactory = (...args: any[]) => SitePlugin;
+type BaganPlugin = SitePlugin | SitePluginFactory;
+
+export const Package = "Bagan";
+export type {
+  BaganPlugin,
+  SitePlugin,
+  SitePluginFactory,
+  ThemeConfig,
+  Tree,
+  TreeNode,
+  LocalPlugin,
+  LocalTheme,
+  NpmPlugin,
+  NpmTheme,
+  DevServer,
+  Config,
+};
